@@ -107,6 +107,7 @@ const Education = () => {
       location: "Malabe, Sri Lanka",
       period: "2024 – 2027",
       relevantCoursework: [
+        "Platform Based Development",
         "Object-Oriented Programming",
         "Data Structures & Algorithms",
         "Database Management Systems",

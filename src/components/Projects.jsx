@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { ExternalLink, Github, Play, Star, X } from 'lucide-react';
+import { ArrowUpRight, ChevronLeft, ChevronRight, ExternalLink, Github, Star, X } from 'lucide-react';
 
 const ProjectCard = ({ project }) => {
   const [isHovered, setIsHovered] = useState(false);
@@ -20,7 +20,7 @@ const ProjectCard = ({ project }) => {
 
   return (
     <div
-      className="bg-[#0f2232] border border-sky-500/25 rounded-xl shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden group"
+      className="relative bg-[#0f2232] border border-sky-500/25 rounded-xl shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden group"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
@@ -28,9 +28,12 @@ const ProjectCard = ({ project }) => {
       <div className="relative aspect-[16/9] overflow-hidden bg-gradient-to-br from-slate-800 to-slate-900">
         {project.featured && (
           <div className="absolute top-4 right-4 z-10">
-            <span className="flex items-center gap-1 bg-yellow-400 text-yellow-900 px-3 py-1 rounded-full text-xs font-bold shadow-lg">
+            <span
+              className="flex items-center justify-center bg-yellow-400 text-yellow-900 p-2 rounded-full shadow-lg"
+              aria-label="Featured project"
+              title="Featured"
+            >
               <Star size={14} fill="currentColor" />
-              Featured
             </span>
           </div>
         )}
@@ -92,8 +95,32 @@ const ProjectCard = ({ project }) => {
                 className="flex items-center gap-2 bg-green-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-green-700 transition-colors"
                 onClick={(e) => e.stopPropagation()}
               >
-                <Play size={16} />
-                Video
+                <ExternalLink size={16} />
+                Demo
+              </a>
+            )}
+            {project.links?.apk && (
+              <a
+                href={project.links.apk}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 bg-emerald-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-emerald-500 transition-colors"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <ExternalLink size={16} />
+                APK
+              </a>
+            )}
+            {project.links?.figma && (
+              <a
+                href={project.links.figma}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 bg-violet-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-violet-500 transition-colors"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <ExternalLink size={16} />
+                Figma
               </a>
             )}
           </div>
@@ -130,7 +157,7 @@ const ProjectCard = ({ project }) => {
       )}
 
       {/* Project Details */}
-      <div className="p-6">
+      <div className="p-6 pr-20">
         {/* Header */}
         <div className="mb-3">
           <h3 className="text-xl md:text-2xl font-bold text-white mb-1 group-hover:text-sky-400 transition-colors">
@@ -140,20 +167,15 @@ const ProjectCard = ({ project }) => {
           <p className="text-md text-slate-400 mt-1">{project.date}</p>
         </div>
 
-        {/* Description */}
-        <p className="text-slate-200 mb-4 text-lg line-clamp-3">
-          {project.description}
-        </p>
-
-        <div className="mt-4">
-          <button
-            type="button"
-            onClick={() => setIsDetailsModalOpen(true)}
-            className="text-sky-400 text-lg font-semibold hover:text-sky-300 transition-colors"
-          >
-            View More Details
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={() => setIsDetailsModalOpen(true)}
+          className="absolute bottom-5 right-5 flex h-12 w-12 items-center justify-center rounded-full bg-[#1d4ed8] text-white shadow-lg shadow-blue-950/40 transition-colors hover:bg-blue-600"
+          aria-label={`View details for ${project.name}`}
+          title="View details"
+        >
+          <ArrowUpRight size={25} strokeWidth={2} />
+        </button>
       </div>
 
       <ImageModal
@@ -256,12 +278,23 @@ const ImageModal = ({ isOpen, onClose, images, activeIndex, setActiveIndex, titl
 };
 
 const ProjectDetailsModal = ({ isOpen, onClose, project }) => {
+  const [activeImageIndex, setActiveImageIndex] = useState(0);
+  const images = Array.isArray(project?.images)
+    ? project.images
+    : project?.image
+    ? [project.image]
+    : [];
+
   useEffect(() => {
     if (!isOpen) return;
 
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') {
         onClose();
+      } else if (event.key === 'ArrowLeft' && images.length > 1) {
+        setActiveImageIndex((index) => (index - 1 + images.length) % images.length);
+      } else if (event.key === 'ArrowRight' && images.length > 1) {
+        setActiveImageIndex((index) => (index + 1) % images.length);
       }
     };
 
@@ -273,7 +306,11 @@ const ProjectDetailsModal = ({ isOpen, onClose, project }) => {
       document.body.style.overflow = originalOverflow;
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [isOpen, onClose]);
+  }, [isOpen, onClose, images.length]);
+
+  useEffect(() => {
+    if (isOpen) setActiveImageIndex(0);
+  }, [isOpen, project?.id]);
 
   if (!isOpen || !project) return null;
 
@@ -304,6 +341,39 @@ const ProjectDetailsModal = ({ isOpen, onClose, project }) => {
           <h3 className="text-2xl md:text-3xl font-bold text-white mb-2">{project.name}</h3>
           <p className="text-lg text-sky-400 font-medium mb-3">{project.tagline}</p>
           <p className="text-md text-slate-400 mb-6">{project.date}</p>
+
+          {images.length > 0 && (
+            <div className="relative mb-6 flex min-h-48 items-center justify-center overflow-hidden rounded-xl bg-slate-950/50 p-3">
+              <img
+                src={images[activeImageIndex]}
+                alt={`${project.name} screenshot ${activeImageIndex + 1}`}
+                className="max-h-[55vh] max-w-full rounded-lg object-contain"
+              />
+              {images.length > 1 && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => setActiveImageIndex((index) => (index - 1 + images.length) % images.length)}
+                    className="absolute left-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-slate-950/75 text-white transition-colors hover:bg-sky-500"
+                    aria-label="Previous project image"
+                  >
+                    <ChevronLeft size={24} />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setActiveImageIndex((index) => (index + 1) % images.length)}
+                    className="absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-slate-950/75 text-white transition-colors hover:bg-sky-500"
+                    aria-label="Next project image"
+                  >
+                    <ChevronRight size={24} />
+                  </button>
+                  <span className="absolute bottom-3 right-3 rounded-full bg-slate-950/75 px-3 py-1 text-sm text-white">
+                    {activeImageIndex + 1} / {images.length}
+                  </span>
+                </>
+              )}
+            </div>
+          )}
 
           <div className="space-y-6 text-slate-200">
             <div>
@@ -360,7 +430,7 @@ const ProjectDetailsModal = ({ isOpen, onClose, project }) => {
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 bg-sky-500 text-slate-900 px-4 py-2 rounded-lg text-base font-semibold hover:bg-sky-400 transition-colors"
                     >
-                      {key === 'github' ? 'GitHub' : key === 'live' ? 'Live Demo' : key === 'demo' ? 'Demo' : key}
+                      {key === 'github' ? 'GitHub' : key === 'live' ? 'Live Demo' : key === 'demo' ? 'Demo' : key === 'apk' ? 'Download APK' : key === 'figma' ? 'View Figma Design' : key}
                       <ExternalLink size={16} />
                     </a>
                   ))}
@@ -376,7 +446,7 @@ const ProjectDetailsModal = ({ isOpen, onClose, project }) => {
 
 const Projects = ({ data }) => {
   const { projects } = data;
-  const [filter, setFilter] = useState('all'); // 'all', 'featured'
+  const [filter, setFilter] = useState('featured'); // 'featured', 'all'
 
   const filteredProjects = filter === 'featured' 
     ? projects.filter(p => p.featured)
@@ -386,28 +456,20 @@ const Projects = ({ data }) => {
     <section id="projects" className="py-24 md:py-28 bg-[#0b1d2a]">
       <div className="max-w-none px-6 md:px-12 xl:px-16">
         {/* Section Header */}
-        <div className="text-center mb-14">
+        <div className="text-center mb-10">
           <h2 className="text-3xl md:text-4xl font-bold text-white mb-5">Projects</h2>
           <div className="w-28 h-2 bg-sky-500 mx-auto mb-5"></div>
-          <p className="text-slate-200 max-w-9xl mx-auto mb-8 text-lg md:text-xl">
+          <p className="text-slate-200 max-w-9xl mx-auto text-lg md:text-xl">
             A showcase of my best work, demonstrating problem-solving abilities and technical expertise
           </p>
+        </div>
 
-          {/* Filter Buttons */}
-          <div className="inline-flex bg-[#0f2232] border border-sky-500/20 rounded-xl p-2">
-            <button
-              onClick={() => setFilter('all')}
-              className={`px-8 py-3 rounded-lg text-lg font-medium transition-colors ${
-                filter === 'all'
-                  ? 'bg-sky-500 text-slate-900'
-                  : 'text-slate-200 hover:text-white'
-              }`}
-            >
-              All Projects ({projects.length})
-            </button>
+        {/* Filter Buttons */}
+        <div className="flex justify-end mb-6">
+          <div className="inline-flex bg-[#0f2232] border border-sky-500/20 rounded-lg p-1">
             <button
               onClick={() => setFilter('featured')}
-              className={`px-8 py-3 rounded-lg text-lg font-medium transition-colors ${
+              className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${
                 filter === 'featured'
                   ? 'bg-sky-500 text-slate-900'
                   : 'text-slate-200 hover:text-white'
@@ -415,11 +477,21 @@ const Projects = ({ data }) => {
             >
               Featured ({projects.filter(p => p.featured).length})
             </button>
+            <button
+              onClick={() => setFilter('all')}
+              className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${
+                filter === 'all'
+                  ? 'bg-sky-500 text-slate-900'
+                  : 'text-slate-200 hover:text-white'
+              }`}
+            >
+              All Projects ({projects.length})
+            </button>
           </div>
         </div>
 
         {/* Projects Grid */}
-        <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-10">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 xl:gap-8">
           {filteredProjects.map((project) => (
             <ProjectCard key={project.id} project={project} />
           ))}

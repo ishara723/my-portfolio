@@ -10,98 +10,85 @@ import {
 /* ------------------ Education Card ------------------ */
 const EducationCard = ({ edu }) => {
   return (
-    <div className="bg-[#0f2232] border border-sky-500/25 rounded-2xl shadow-md hover:shadow-lg transition-shadow p-8 md:p-10">
-      <div className="flex items-start gap-6">
-        {/* Icon */}
-        <div className="hidden md:block">
-          <div className="w-16 h-16 bg-gradient-to-br from-sky-500 to-blue-600 rounded-2xl flex items-center justify-center shadow-lg">
-            <GraduationCap className="text-white" size={30} />
-          </div>
+    <div className="h-full rounded-2xl border border-sky-400/20 bg-gradient-to-br from-[#0f2232] to-[#102b40] p-6 shadow-lg shadow-slate-950/20 transition-all duration-300 hover:-translate-y-1 hover:border-sky-400/40 hover:shadow-sky-950/30">
+      <div className="flex items-start gap-4">
+        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-sky-400/10 ring-1 ring-sky-400/25">
+          <GraduationCap className="text-sky-300" size={24} />
         </div>
 
-        {/* Content */}
-        <div className="flex-1">
-          {/* Header */}
-          <div className="mb-4">
-            <h3 className="text-xl md:text-xl font-bold text-white mb-2">
-              {edu.degree}
-            </h3>
-            <p className="text-2xl text-slate-200 mb-2">
-              {edu.institution}
-            </p>
-            <p className="text-3xl text-sky-400 font-semibold mb-3">
-              {edu.field}
-            </p>
-
-            <div className="flex flex-wrap gap-5 text-xl text-slate-200">
-              <div className="flex items-center gap-1">
-                <MapPin size={26} />
-                <span>{edu.location}</span>
-              </div>
-              <div className="flex items-center gap-1">
-                <Calendar size={23} />
-                <span>{edu.period}</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Status */}
-          {edu.status && (
-            <div className="flex flex-wrap gap-3 mb-4">
-              <div className="bg-green-500/10 text-green-200 px-5 py-3 rounded-xl border border-green-500/30 text-xl font-medium">
-                {edu.status}
-              </div>
-            </div>
-          )}
-
-          {edu.result && (
-            <div className="flex flex-wrap gap-3 mb-4">
-              <div className="bg-amber-500/10 text-amber-200 px-5 py-3 rounded-xl border border-amber-500/30 text-xl font-medium">
-                Result: {edu.result}
-              </div>
-            </div>
-          )}
-
-          {/* Relevant Coursework */}
-          {edu.relevantCoursework?.length > 0 && (
-            <div className="mb-4">
-              <h4 className="flex items-center gap-2 font-semibold text-slate-100 mb-4 text-2xl">
-                <BookOpen size={22} className="text-sky-400" />
-                Relevant Coursework
-              </h4>
-              <div className="flex flex-wrap gap-2">
-                {edu.relevantCoursework.map((course, index) => (
-                  <span
-                    key={index}
-                    className="bg-slate-900 text-slate-300 px-4 py-2 rounded-full text-xl"
-                  >
-                    {course}
-                  </span>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {/* Activities */}
-          {edu.activities?.length > 0 && (
-            <div>
-              <h4 className="flex items-center gap-2 font-semibold text-slate-100 mb-4 text-2xl">
-                <Users size={22} className="text-sky-400" />
-                Activities & Learning
-              </h4>
-              <ul className="space-y-2">
-                {edu.activities.map((activity, index) => (
-                  <li key={index} className="text-slate-200 flex items-start gap-3 text-xl">
-                    <span className="text-sky-400 mt-1">•</span>
-                    <span>{activity}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
+        <div className="min-w-0 flex-1">
+          <p className="text-sm font-semibold uppercase tracking-wide text-sky-300">
+            {edu.degree}
+          </p>
+          <h3 className="mt-1 text-xl font-bold leading-snug text-white">
+            {edu.field}
+          </h3>
+          <p className="mt-1 text-base text-slate-300">{edu.institution}</p>
         </div>
       </div>
-    </div>
+
+      <div className="mt-5 grid gap-3 sm:grid-cols-2">
+        <div className="flex items-center gap-3 rounded-xl bg-slate-950/30 px-4 py-3 text-sm text-slate-300">
+          <MapPin size={18} className="shrink-0 text-sky-300" />
+          <span>{edu.location}</span>
+        </div>
+        <div className="flex items-center gap-3 rounded-xl bg-slate-950/30 px-4 py-3 text-sm text-slate-300">
+          <Calendar size={18} className="shrink-0 text-sky-300" />
+          <span>{edu.period}</span>
+        </div>
+      </div>
+
+      {(edu.status || edu.result) && (
+        <div className="mt-4 flex flex-wrap gap-2">
+          {edu.status && (
+            <span className="rounded-full border border-emerald-400/20 bg-emerald-400/10 px-3 py-1.5 text-sm font-medium text-emerald-200">
+              {edu.status}
+            </span>
+          )}
+          {edu.result && (
+            <span className="rounded-full border border-amber-400/20 bg-amber-400/10 px-3 py-1.5 text-sm font-medium text-amber-200">
+              Result: {edu.result}
+            </span>
+          )}
+        </div>
+      )}
+
+      {edu.relevantCoursework?.length > 0 && (
+        <div className="mt-5 border-t border-slate-700/70 pt-5">
+          <h4 className="mb-3 flex items-center gap-2 text-sm font-semibold text-slate-100">
+            <BookOpen size={17} className="text-sky-300" />
+            Relevant Coursework
+          </h4>
+          <div className="flex flex-wrap gap-2">
+            {edu.relevantCoursework.map((course, index) => (
+              <span
+                key={index}
+                className="rounded-lg border border-slate-700/70 bg-slate-900/50 px-3 py-1.5 text-xs text-slate-300"
+              >
+                {course}
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {edu.activities?.length > 0 && (
+        <div className="mt-5 border-t border-slate-700/70 pt-5">
+          <h4 className="mb-3 flex items-center gap-2 text-sm font-semibold text-slate-100">
+            <Users size={17} className="text-sky-300" />
+            Activities & Learning
+          </h4>
+          <ul className="space-y-2">
+            {edu.activities.map((activity, index) => (
+              <li key={index} className="flex items-start gap-3 text-sm leading-relaxed text-slate-300">
+                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-400" />
+                <span>{activity}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      </div>
   );
 };
 
@@ -116,6 +103,7 @@ const Education = () => {
       location: "Malabe, Sri Lanka",
       period: "2024 – 2027",
       relevantCoursework: [
+        "Platform Based Development",
         "Object-Oriented Programming",
         "Data Structures & Algorithms",
         "Database Management Systems",
@@ -157,7 +145,7 @@ const Education = () => {
 
   return (
     <section id="education" className="py-24 md:py-28 bg-[#0b1d2a]">
-      <div className="max-w-6xl mx-auto px-6 md:px-10 xl:px-12">
+      <div className="max-w-none px-6 md:px-12 xl:px-16">
         {/* Header */}
         <div className="text-center mb-14">
           <h2 className="text-3xl md:text-4xl font-bold text-white mb-5">
@@ -170,7 +158,7 @@ const Education = () => {
         </div>
 
         {/* Cards */}
-        <div className="space-y-5">
+        <div className="grid gap-5 md:grid-cols-2">
           {education.map((edu) => (
             <EducationCard key={edu.id} edu={edu} />
           ))}

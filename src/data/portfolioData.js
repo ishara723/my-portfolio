@@ -32,6 +32,7 @@ const portfolioData = {
       "Problem Solving & Analytical Thinking"
     ],
     interests: [
+      "Mobile App Development",
       "Full Stack Development",
       "Backend Architecture",
       "UI/UX Design",
@@ -178,6 +179,58 @@ const portfolioData = {
 
   projects: [
     {
+      id: 9,
+      name: "NEXUS –  Finance Tracker",
+      tagline: "Smart Income, Expense & Goal Tracking App Built with Kotlin and Firebase",
+      description:
+        "NEXUS is a native Android app that helps a freelancer with irregular, multi-source income see where their money goes and plan for savings goals. Built with Kotlin, Jetpack Compose and Firebase, it replaces scattered spreadsheets, notes and bank summaries with one structured, offline-capable app. Instead of rigid budgets, it uses flexible estimates and turns unspent money into goal progress, with all calculations handled automatically so nothing can break when entries are missed.",
+      images: [
+        "/images/projects/system9.0.jpeg",
+        "/images/projects/system9.1.jpeg",
+        "/images/projects/system9.2.jpeg",
+        "/images/projects/system9.3.jpeg",
+        "/images/projects/system9.4.jpeg",
+        "/images/projects/system9.5.jpeg",
+        "/images/projects/system9.6.jpeg",
+        "/images/projects/system9.7.jpeg",
+        "/images/projects/system9.8.jpeg",
+        "/images/projects/system9.9.jpeg"
+      ],
+      technologies: [
+        "Kotlin",
+        "Jetpack Compose",
+        "Material Design 3",
+        "MVVM",
+        "Navigation Compose",
+        "Cloud Firestore",
+        "Room",
+        "Firebase Authentication",
+        "Firestore Security Rules"
+      ],
+      features: [
+        "Multi-Source Income Tracking: Records salary, freelance, AdSense and crypto separately. USD earnings are locked to LKR at the transfer rate, crypto supports gains and losses, and freelance invoices stay pending until paid.",
+        "Expense Management: Card, Cash and Secondary accounts are tracked as equals, with committed vs. discretionary classification, quick add, bulk add of missed expenses, and custom categories that can be renamed and merged.",
+        "Recurring Commitments: Rent, gym and subscriptions are logged automatically, one period at a time, as each falls due.",
+        "Multi-Goal Savings Planning: Priority-ranked goals (High, Medium, Low) with required monthly savings, actual savings rate and projected completion date.",
+        "Estimates & Month-End Surplus Review: Discretionary categories carry monthly estimates, and unspent amounts go into a contribution pool that can be allocated to goals or rolled over.",
+        "Reports & Analytics: Month-wise charts for income by source, spending by category and estimate vs. actual, month-on-month trend lines, and PDF export.",
+        "Bank SMS Credit Alerts: Reads deposit alerts from Commercial Bank, Sampath, HNB and BOC, then offers Accept & Categorize or Reject.",
+        "AI Financial Assistant: A chatbot for conversational questions and insights about personal finances.",
+        "Security & Reminders: Biometric and PIN lock with inactivity auto-lock, plus reminders for recurring commitments and daily logging.",
+        "Cloud Sync & Offline Support: Real-time sync through Cloud Firestore with a local Room cache, so logging works without a connection."
+      ],
+      outcome:
+        "Gives a freelancer with irregular income one clear, automatically calculated view of income, spending and goal progress, without formulas or manual upkeep.",
+      links: {
+        github: "https://github.com/Kavindi-K/NEXUS-Finance_Tracker.git",
+        apk: "https://drive.google.com/drive/folders/1GkqQhdNib65PbyYo01hq3loqjsKWz9HJ?usp=sharing",
+        figma: "https://www.figma.com/design/SQkbvbEPPR7rdllgmrHowG/NEXUS?node-id=0-1&t=NWZeTtUDDRHdWDkz-1",
+        demo: "https://drive.google.com/drive/folders/17phRMKxvw0A0XRl9K3FO7nJZAfudgM6z?usp=sharing"
+      },
+      date: "2026",
+      featured: true
+    },
+    {
       id: 6,
       name: "Coordina – Community Collaboration & Resource Platform (CCRP)",
       tagline: "Full-Stack Community Collaboration & Resource Management Platform",
@@ -273,7 +326,7 @@ const portfolioData = {
         demo: "https://www.youtube.com/watch?v=oS8EPMjWPl0"
       },
       date: "2026",
-      featured: true
+      featured: false
     },
     {
       id: 3,

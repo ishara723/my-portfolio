@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Award, ExternalLink, Calendar, Shield } from 'lucide-react';
+import { Award, ExternalLink, Calendar } from 'lucide-react';
 
 /* ------------------ Certification Card ------------------ */
 const CertificationCard = ({ cert }) => {
@@ -13,16 +13,16 @@ const CertificationCard = ({ cert }) => {
             <button
               type="button"
               onClick={() => setIsExpanded(true)}
-              className="w-full md:w-72 flex-shrink-0 overflow-hidden rounded-xl border border-sky-500/30 bg-slate-900 shadow-lg focus:outline-none focus:ring-2 focus:ring-sky-400"
+              className="w-full md:w-60 flex-shrink-0 overflow-hidden rounded-xl border border-sky-500/30 bg-slate-900 shadow-lg focus:outline-none focus:ring-2 focus:ring-sky-400"
             >
               <img
                 src={cert.image}
                 alt={`${cert.name} certificate`}
-                className="w-full h-56 md:h-64 object-cover transition-transform duration-200 hover:scale-105"
+                className="w-full h-48 md:h-52 object-contain transition-transform duration-200 hover:scale-105"
               />
             </button>
           ) : (
-            <div className="w-full md:w-72 h-56 md:h-64 bg-gradient-to-br from-sky-500 to-blue-600 rounded-xl flex items-center justify-center shadow-lg">
+            <div className="w-full md:w-60 h-48 md:h-52 bg-gradient-to-br from-sky-500 to-blue-600 rounded-xl flex items-center justify-center shadow-lg">
               <Award className="text-white" size={42} />
             </div>
           )}
@@ -154,44 +154,6 @@ const Certifications = () => {
           {certifications.map(cert => (
             <CertificationCard key={cert.id} cert={cert} />
           ))}
-        </div>
-
-        {/* Stats */}
-        <div className="mt-14 grid md:grid-cols-3 gap-8">
-          <div className="bg-[#0f2232] border border-sky-500/25 rounded-2xl p-8 text-center shadow-sm">
-            <Award className="text-sky-400 mx-auto mb-4" size={40} />
-            <p className="text-4xl font-bold text-white">
-              {certifications.length}
-            </p>
-            <p className="text-slate-200 text-2xl">Courses Completed</p>
-          </div>
-
-          <div className="bg-[#0f2232] border border-sky-500/25 rounded-2xl p-8 text-center shadow-sm">
-            <Shield className="text-green-400 mx-auto mb-4" size={40} />
-            <p className="text-4xl font-bold text-white">
-              {certifications.length}
-            </p>
-            <p className="text-slate-200 text-2xl">Valid Certifications</p>
-          </div>
-
-          <div className="bg-[#0f2232] border border-sky-500/25 rounded-2xl p-8 text-center shadow-sm">
-            <Calendar className="text-purple-400 mx-auto mb-4" size={40} />
-            <p className="text-4xl font-bold text-white">
-              {new Date().getFullYear()}
-            </p>
-            <p className="text-slate-200 text-2xl">Latest Learning Year</p>
-          </div>
-        </div>
-
-        {/* CTA */}
-        <div className="mt-14 text-center bg-[#0f2232] border border-sky-500/25 rounded-2xl p-10 text-white">
-          <h3 className="text-2xl font-bold mb-3">
-            Continuous Learning Mindset
-          </h3>
-          <p className="text-slate-200 text-xl">
-            I actively follow courses and certifications to improve my skills and
-            prepare for internship and entry-level software development roles.
-          </p>
         </div>
       </div>
     </section>
