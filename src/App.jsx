@@ -4,7 +4,7 @@ import portfolioData from './data/portfolioData';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import About from './components/About';
-// import Experience from './components/Experience';
+import Experience from './components/Experience';
 import Skills from './components/Skills';
 import Projects from './components/Projects';
 import Education from './components/Education';
@@ -14,9 +14,9 @@ import Footer from './components/Footer';
 
 const sections = [
   { id: 'about', label: 'About' },
-  // { id: 'experience', label: 'Experience' },
-  { id: 'skills', label: 'Skills' },
+  { id: 'experience', label: 'Experience' },
   { id: 'projects', label: 'Projects' },
+  { id: 'skills', label: 'Skills' },
   { id: 'education', label: 'Education' },
   { id: 'certifications', label: 'Certifications' },
   { id: 'contact', label: 'Contact' }
@@ -71,9 +71,9 @@ function App() {
       <main>
         <Hero data={portfolioData} />
         <About data={portfolioData} />
-        {/* <Experience data={portfolioData} /> */}
-        <Skills data={portfolioData} />
+        <Experience data={portfolioData} />
         <Projects data={portfolioData} />
+        <Skills data={portfolioData} />
         <Education data={portfolioData} />
         <Certifications data={portfolioData} />
         <Contact data={portfolioData} />

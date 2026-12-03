@@ -40,6 +40,19 @@ const portfolioData = {
     ]
   },
 
+  /* ================= EXPERIENCE ================= */
+
+  experience: [
+    {
+      id: 1,
+      title: "Software Engineer Intern",
+      company: "Tudawe Brothers (Pvt) Ltd",
+      period: "August 2026 – February 2027",
+      location: "505/2, Ellvitigala Mawatha, Colombo 05, Sri Lanka",
+      workType: "Onsite"
+    }
+  ],
+
   /* ================= EDUCATION ================= */
 
   education: [

@@ -149,8 +149,8 @@ const Hero = ({ data }) => {
             {/* Download Resume */}
             <div className="flex justify-center">
               <a
-                href={`${process.env.PUBLIC_URL}/documents/ISHARA%20HEWAVITHARANA.pdf`}
-                download="ISHARA HEWAVITHARANA.pdf"
+                href={`${process.env.PUBLIC_URL}/documents/ISHARA%20HEWAWITHARANA%20-%20CV.pdf`}
+                download="ISHARA HEWAWITHARANA - CV.pdf"
                         className="inline-flex items-center gap-2.5 bg-white text-blue-600 px-4 md:px-6 py-2 text-sm md:text-lg rounded-lg hover:bg-blue-50 transition-all transform hover:scale-105 font-semibold shadow-xl"
               >
                 <Download size={20} />
@@ -184,11 +184,17 @@ const Hero = ({ data }) => {
         </div>
 
         {/* Scroll Indicator */}
-        <div className="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce">
+        <button
+          type="button"
+          onClick={() => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' })}
+          className="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce cursor-pointer rounded-full focus:outline-none focus:ring-2 focus:ring-white/70 focus:ring-offset-4 focus:ring-offset-[#0b1d2a]"
+          aria-label="Scroll to About section"
+          title="Scroll to About section"
+        >
           <div className="w-7 h-12 border-2 border-white/30 rounded-full flex items-start justify-center p-2">
             <div className="w-1.5 h-4 bg-white/50 rounded-full" />
           </div>
-        </div>
+        </button>
       </div>
 
       {isImageOpen && (

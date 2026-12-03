@@ -7,44 +7,53 @@ const ExperienceCard = ({ job, isLast }) => {
   return (
     <div className="relative">
       {!isLast && (
-        <div className="absolute left-6 top-16 bottom-0 w-0.5 bg-slate-200 hidden md:block"></div>
+        <div className="absolute left-6 top-16 bottom-0 hidden w-0.5 bg-sky-400/30 md:block"></div>
       )}
 
-      <div className="bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow p-6 md:p-8 ml-0 md:ml-16 relative">
-        <div className="absolute -left-16 top-8 w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center shadow-lg hidden md:flex">
-          <Briefcase className="text-white" size={24} />
+      <div className="relative rounded-2xl border border-sky-400/20 bg-gradient-to-br from-[#0f2232] to-[#102b40] p-6 shadow-lg shadow-slate-950/20 transition-all duration-300 hover:-translate-y-1 hover:border-sky-400/40 hover:shadow-sky-950/30 md:ml-16">
+        <div className="absolute -left-16 top-6 hidden h-12 w-12 items-center justify-center rounded-full bg-sky-500 shadow-lg shadow-sky-950/40 md:flex">
+          <Briefcase className="text-white" size={22} />
         </div>
 
-        <div className="flex justify-between items-start mb-4 flex-wrap gap-2">
+        <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
           <div className="flex-1">
-            <h3 className="text-2xl font-bold text-slate-800 mb-1">
+            <h3 className="mb-1 text-xl font-bold text-white">
               {job.title}
             </h3>
-            <p className="text-lg text-blue-600 font-semibold mb-2">
+            <p className="mb-3 text-lg font-semibold text-sky-300">
               {job.company}
             </p>
-            <div className="flex flex-wrap gap-4 text-sm text-slate-500">
-              <div className="flex items-center gap-1">
-                <Calendar size={16} />
+            <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-slate-300">
+              <div className="flex items-center gap-2">
+                <Calendar size={16} className="text-sky-300" />
                 <span>{job.period}</span>
               </div>
-              <div className="flex items-center gap-1">
-                <MapPin size={16} />
-                <span>{job.location}</span>
-              </div>
+              {job.location && (
+                <div className="flex items-center gap-2">
+                  <MapPin size={16} className="text-sky-300" />
+                  <span>{job.location}</span>
+                </div>
+              )}
+              {job.workType && (
+                <span className="rounded-full border border-sky-400/20 bg-sky-400/10 px-3 py-1 text-xs font-medium text-sky-200">
+                  {job.workType}
+                </span>
+              )}
             </div>
           </div>
         </div>
 
-        <p className="text-slate-600 mb-4">
-          {job.description}
-        </p>
+        {job.description && (
+          <p className="mb-4 leading-relaxed text-slate-300">
+            {job.description}
+          </p>
+        )}
 
         {job.responsibilities && job.responsibilities.length > 0 && (
-          <div className="mb-4">
+          <div className="mb-4 border-t border-slate-700/70 pt-4">
             <button
               onClick={() => setIsExpanded(!isExpanded)}
-              className="flex items-center gap-2 text-slate-700 font-semibold mb-2 hover:text-blue-600 transition-colors"
+              className="mb-2 flex items-center gap-2 font-semibold text-slate-100 transition-colors hover:text-sky-300"
             >
               <span>Key Responsibilities</span>
               {isExpanded ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
@@ -53,8 +62,8 @@ const ExperienceCard = ({ job, isLast }) => {
             {isExpanded && (
               <ul className="space-y-2 ml-4">
                 {job.responsibilities.map((responsibility, index) => (
-                  <li key={index} className="text-slate-600 flex items-start gap-2">
-                    <span className="text-slate-400 mt-1">•</span>
+                  <li key={index} className="flex items-start gap-2 text-slate-300">
+                    <span className="mt-1 text-sky-400">•</span>
                     <span>{responsibility}</span>
                   </li>
                 ))}
@@ -64,15 +73,15 @@ const ExperienceCard = ({ job, isLast }) => {
         )}
 
         {job.achievements && job.achievements.length > 0 && (
-          <div className="mb-4">
-            <h4 className="font-semibold text-slate-700 mb-3 flex items-center gap-2">
-              <span className="text-blue-600">🏆</span>
+          <div className="mb-4 border-t border-slate-700/70 pt-4">
+            <h4 className="mb-3 flex items-center gap-2 font-semibold text-slate-100">
+              <span className="text-amber-300">🏆</span>
               Key Achievements
             </h4>
             <ul className="space-y-2">
               {job.achievements.map((achievement, index) => (
-                <li key={index} className="text-slate-600 flex items-start gap-3 pl-2">
-                  <span className="text-blue-600 font-bold flex-shrink-0 mt-1">✓</span>
+                <li key={index} className="flex items-start gap-3 pl-2 text-slate-300">
+                  <span className="mt-1 flex-shrink-0 font-bold text-sky-300">✓</span>
                   <span>{achievement}</span>
                 </li>
               ))}
@@ -81,15 +90,15 @@ const ExperienceCard = ({ job, isLast }) => {
         )}
 
         {job.technologies && job.technologies.length > 0 && (
-          <div className="pt-4 border-t border-slate-100">
-            <h4 className="font-semibold text-slate-700 mb-2 text-sm">
+          <div className="border-t border-slate-700/70 pt-4">
+            <h4 className="mb-2 text-sm font-semibold text-slate-100">
               Technologies Used:
             </h4>
             <div className="flex flex-wrap gap-2">
               {job.technologies.map((tech, index) => (
                 <span
                   key={index}
-                  className="bg-slate-100 text-slate-700 px-3 py-1 rounded-full text-xs font-medium"
+                  className="rounded-full border border-slate-700/70 bg-slate-900/50 px-3 py-1 text-xs font-medium text-slate-300"
                 >
                   {tech}
                 </span>
@@ -106,17 +115,17 @@ const Experience = ({ data }) => {
   const { experience } = data;
 
   return (
-    <section id="experience" className="py-20 bg-slate-50">
-      <div className="max-w-6xl mx-auto px-6">
-        <div className="text-center mb-12">
-          <h2 className="text-4xl font-bold text-slate-800 mb-4">Work Experience</h2>
-          <div className="w-24 h-1 bg-blue-600 mx-auto mb-4"></div>
-          <p className="text-slate-600 max-w-2xl mx-auto">
-            A journey of professional growth, impactful projects, and continuous learning
+    <section id="experience" className="bg-[#0b1d2a] py-24 md:py-28">
+      <div className="max-w-none px-6 md:px-12 xl:px-16">
+        <div className="mb-12 text-center">
+          <h2 className="mb-5 text-3xl font-bold text-white md:text-4xl">Experience</h2>
+          <div className="mx-auto mb-5 h-2 w-28 bg-sky-500"></div>
+          <p className="mx-auto max-w-3xl text-lg text-slate-200 md:text-xl">
+            My professional experience and growth in software engineering
           </p>
         </div>
 
-        <div className="space-y-8">
+        <div className="mx-auto max-w-5xl space-y-6">
           {experience.map((job, index) => (
             <ExperienceCard
               key={job.id}
@@ -124,15 +133,6 @@ const Experience = ({ data }) => {
               isLast={index === experience.length - 1}
             />
           ))}
-        </div>
-
-        <div className="mt-12 text-center">
-          <div className="inline-block bg-gradient-to-r from-blue-600 to-indigo-600 text-white px-8 py-4 rounded-full shadow-lg">
-            <p className="text-3xl font-bold">
-              {new Date().getFullYear() - new Date(experience[experience.length - 1]?.startDate || '2017').getFullYear()}+ Years
-            </p>
-            <p className="text-blue-100 text-sm">of Professional Experience</p>
-          </div>
         </div>
       </div>
     </section>
