@@ -127,18 +127,6 @@ const Contact = () => {
               </div>
             </div>
 
-            {/* Availability */}
-            <div className="mt-8 p-6 bg-green-500/10 rounded-2xl border border-green-500/30">
-              <div className="flex items-center gap-2 mb-1">
-                <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
-                <span className="font-semibold text-white text-xl">
-                  Open to Internship Opportunities
-                </span>
-              </div>
-              <p className="text-base text-slate-300">
-                Actively seeking internships and entry-level software roles
-              </p>
-            </div>
           </div>
 
         </div>

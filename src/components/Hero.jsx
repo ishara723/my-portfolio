@@ -1,11 +1,8 @@
-// src/components/Hero.jsx
-
-import React, { useEffect, useState } from 'react';
-import { Linkedin, Github, Download, MapPin, Globe, X } from 'lucide-react';
+import React from 'react';
+import { Linkedin, Github, Download, MapPin, Globe } from 'lucide-react';
 
 const Hero = ({ data }) => {
   const { personal } = data;
-  const [isImageOpen, setIsImageOpen] = useState(false);
 
   const normalizeExternalUrl = (value) => {
     if (!value) {
@@ -17,26 +14,19 @@ const Hero = ({ data }) => {
       : `https://${value}`;
   };
 
-  useEffect(() => {
-    if (!isImageOpen) {
-      return;
+  const scrollToAboutImage = () => {
+    const aboutImage = document.getElementById('about-profile-image');
+
+    if (aboutImage) {
+      const prefersReducedMotion = window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+      ).matches;
+      aboutImage.scrollIntoView({
+        behavior: prefersReducedMotion ? 'auto' : 'smooth',
+        block: 'center',
+      });
     }
-
-    const handleKeyDown = (event) => {
-      if (event.key === 'Escape') {
-        setIsImageOpen(false);
-      }
-    };
-
-    const originalOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    window.addEventListener('keydown', handleKeyDown);
-
-    return () => {
-      document.body.style.overflow = originalOverflow;
-      window.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [isImageOpen]);
+  };
 
   const contactButtons = [
     {
@@ -56,10 +46,9 @@ const Hero = ({ data }) => {
   return (
     <section
       id="hero"
-      className="relative min-h-screen w-full flex items-center justify-center bg-[#0b1d2a] text-white pt-20"
+      className="relative flex min-h-screen w-full items-center justify-center bg-[#0b1d2a] pt-20 text-white"
     >
-      {/* Background Pattern */}
-      <div className="absolute inset-0 opacity-10">
+      <div className="absolute inset-0 opacity-10" aria-hidden="true">
         <div
           className="absolute inset-0"
           style={{
@@ -70,64 +59,53 @@ const Hero = ({ data }) => {
         />
       </div>
 
-      {/* Main Content */}
-      <div className="relative w-full max-w-[2000px] mx-6 py-20">
-        <div className="grid md:grid-cols-2 gap-3 md:gap-4 items-center justify-items-center">
-
-          {/* Left Column */}
+      <div className="relative mx-6 w-full max-w-[2000px] py-20">
+        <div className="grid items-center justify-items-center gap-3 md:grid-cols-2 md:gap-4">
           <div className="text-center">
-            {/* Availability Badge */}
             <div className="mb-6 flex justify-center">
-              <span className="inline-block px-6 py-3 bg-white/10 backdrop-blur-sm rounded-full text-base md:text-lg font-medium">
+              <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-6 py-3 text-base font-medium md:text-lg">
                 Available for opportunities
               </span>
             </div>
 
-            {/* Name */}
-                    <h1 className="text-3xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight">
+            <h1 className="mb-6 text-3xl font-bold leading-tight md:text-6xl lg:text-7xl">
               Hi, I&apos;m{' '}
               <span className="bg-gradient-to-r from-white to-blue-200 bg-clip-text text-transparent">
                 {personal.name}
               </span>
             </h1>
 
-            {/* Title */}
-            <h2 className="text-2xl md:text-4xl mb-8 text-blue-100 font-light">
+            <h2 className="mb-8 text-2xl font-light text-blue-100 md:text-4xl">
               {personal.title}
             </h2>
 
-            {/* Location & Website */}
-            <div className="flex flex-wrap items-center gap-4 mb-7 text-blue-100 text-base md:text-xl justify-center">
+            <div className="mb-7 flex flex-wrap items-center justify-center gap-4 text-base text-blue-100 md:text-xl">
               <div className="flex items-center gap-2">
                 <MapPin size={22} />
                 <span>{personal.location}</span>
               </div>
 
               {personal.website && (
-                <>
-                  <span>•</span>
-                  <div className="flex items-center gap-2">
-                    <Globe size={22} />
-                    <a
-                      href={`https://${personal.website}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="hover:text-white transition-colors"
-                    >
-                      {personal.website}
-                    </a>
-                  </div>
-                </>
+                <div className="flex items-center gap-2">
+                  <Globe size={22} />
+                  <a
+                    href={`https://${personal.website}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-white"
+                  >
+                    {personal.website}
+                  </a>
+                </div>
               )}
             </div>
 
-            {/* Contact Buttons */}
-            <div className="flex flex-wrap gap-2.5 mb-6 justify-center">
-              {contactButtons.map((button, index) => {
+            <div className="mb-6 flex flex-wrap items-center justify-center gap-2.5">
+              {contactButtons.map((button) => {
                 const Icon = button.icon;
                 return (
                   <a
-                    key={index}
+                    key={button.label}
                     href={button.href}
                     target={button.href.startsWith('http') ? '_blank' : undefined}
                     rel={
@@ -135,98 +113,58 @@ const Hero = ({ data }) => {
                         ? 'noopener noreferrer'
                         : undefined
                     }
-                    className={`flex items-center gap-2.5 px-4 py-2.5 rounded-lg transition-all transform hover:scale-105 ${button.color} shadow-lg`}
+                    aria-label={button.label}
+                    className={`flex h-12 w-12 items-center justify-center rounded-full shadow-lg ${button.color}`}
                   >
-                    <Icon size={18} />
-                    <span className="text-sm md:text-base font-medium">
-                      {button.label}
-                    </span>
+                    <Icon size={20} aria-hidden="true" />
                   </a>
                 );
               })}
-            </div> 
-
-            {/* Download Resume */}
-            <div className="flex justify-center">
               <a
                 href={`${process.env.PUBLIC_URL}/documents/ISHARA%20HEWAWITHARANA%20-%20CV.pdf`}
                 download="ISHARA HEWAWITHARANA - CV.pdf"
-                        className="inline-flex items-center gap-2.5 bg-white text-blue-600 px-4 md:px-6 py-2 text-sm md:text-lg rounded-lg hover:bg-blue-50 transition-all transform hover:scale-105 font-semibold shadow-xl"
+                className="inline-flex h-12 items-center gap-2 rounded-full bg-white px-5 text-sm font-semibold text-blue-600 shadow-lg hover:bg-blue-50"
               >
-                <Download size={20} />
-                Download Resume
+                <Download size={18} aria-hidden="true" />
+                Resume
               </a>
             </div>
           </div>
 
-          {/* Right Column - Profile Image */}
           <div className="flex justify-center">
-            <div className="relative">
-              <div className="absolute inset-0 bg-gradient-to-br from-blue-400 to-indigo-400 rounded-full blur-2xl opacity-30 animate-pulse" />
-              <button
-                type="button"
-                onClick={() => setIsImageOpen(true)}
-                className="relative w-64 h-64 md:w-[520px] md:h-[520px] rounded-full overflow-hidden border-8 border-white/20 shadow-2xl cursor-zoom-in"
-                aria-label="Open profile image"
-              >
-                <img
-                  src={personal.profileImage}
-                  alt={personal.name}
-                  className="w-full h-full object-cover"
-                  onError={(e) => {
-                    e.target.src =
-                      'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIwIiBoZWlnaHQ9IjMyMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMzIwIiBoZWlnaHQ9IjMyMCIgZmlsbD0iIzk0YTNiOCIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBmb250LXNpemU9IjgwIiBmaWxsPSIjZmZmIiBmb250LWZhbWlseT0iQXJpYWwiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPllOPC90ZXh0Pjwvc3ZnPg==';
-                  }}
-                />
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={scrollToAboutImage}
+              className="h-64 w-64 cursor-pointer overflow-hidden rounded-full border-8 border-white/20 shadow-2xl focus:outline-none focus:ring-4 focus:ring-blue-300 md:h-[520px] md:w-[520px]"
+              aria-label="View profile image in About section"
+            >
+              <img
+                src={personal.profileImage}
+                alt={personal.name}
+                className="h-full w-full object-cover"
+                onError={(e) => {
+                  e.target.src =
+                    'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIwIiBoZWlnaHQ9IjMyMCIgeG1sbnM6aHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxyZWN0IHdpZHRoPSIzMjAiIGhlaWdodD0iMzIwIiBmaWxsPSI5NGEzYjgiLz48dGV4dCB4PSI1MCUiIHk9IjUwJSIgZm9udC1zaXplPSI4MCIgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5ZTjwvdGV4dD48L3N2Zz4=';
+                }}
+              />
+            </button>
           </div>
-        </div>
 
-        {/* Scroll Indicator */}
-        <button
-          type="button"
-          onClick={() => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' })}
-          className="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce cursor-pointer rounded-full focus:outline-none focus:ring-2 focus:ring-white/70 focus:ring-offset-4 focus:ring-offset-[#0b1d2a]"
-          aria-label="Scroll to About section"
-          title="Scroll to About section"
-        >
-          <div className="w-7 h-12 border-2 border-white/30 rounded-full flex items-start justify-center p-2">
-            <div className="w-1.5 h-4 bg-white/50 rounded-full" />
-          </div>
-        </button>
-      </div>
-
-      {isImageOpen && (
-        <div
-          className="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4"
-          onClick={() => setIsImageOpen(false)}
-        >
           <button
             type="button"
-            className="absolute top-5 right-5 md:top-7 md:right-7 p-2 rounded-full bg-white/10 hover:bg-white/20 transition-colors"
-            onClick={() => setIsImageOpen(false)}
-            aria-label="Close image preview"
+            onClick={() =>
+              document.getElementById('about')?.scrollIntoView({ behavior: 'auto' })
+            }
+            className="absolute bottom-10 left-1/2 -translate-x-1/2 cursor-pointer rounded-full focus:outline-none focus:ring-2 focus:ring-white/70 focus:ring-offset-4 focus:ring-offset-[#0b1d2a]"
+            aria-label="Scroll to About section"
+            title="Scroll to About section"
           >
-            <X size={24} />
+            <div className="flex h-12 w-7 items-start justify-center rounded-full border-2 border-white/30 p-2">
+              <div className="h-4 w-1.5 rounded-full bg-white/50" />
+            </div>
           </button>
-
-          <div
-            className="max-w-[92vw] max-h-[92vh]"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <img
-              src={personal.profileImage}
-              alt={`${personal.name} full size`}
-              className="max-w-full max-h-[92vh] object-contain rounded-2xl border border-white/20 shadow-2xl"
-              onError={(e) => {
-                e.target.src =
-                  'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIwIiBoZWlnaHQ9IjMyMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMzIwIiBoZWlnaHQ9IjMyMCIgZmlsbD0iIzk0YTNiOCIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBmb250LXNpemU9IjgwIiBmaWxsPSIjZmZmIiBmb250LWZhbWlseT0iQXJpYWwiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPllOPC90ZXh0Pjwvc3ZnPg==';
-              }}
-            />
-          </div>
         </div>
-      )}
+      </div>
     </section>
   );
 };
